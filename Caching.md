@@ -4,12 +4,7 @@ This page assumes that you've taken a look at the quick start, and that you're a
 
 ***
 
-## Caching types
-This module is largely based on [assetic](https://github.com/kriswallsmith/assetic). That being said, it's possible to use any of the [default caching methods supplied by assetic.](https://github.com/kriswallsmith/assetic/tree/master/src/Assetic/Cache)
-
-AssetManager also suplies another caching method to store files the way you retrieved them. I will be covering all caching types.
-
-### Caching assets
+## Caching assets
 Specifying to which assets the caching types apply is done with the `key` for the array entry. There's a `default` key, which is the `default` and there's an option to add specific assets, being the `exception`.
 
 ```php
@@ -27,6 +22,11 @@ return array(
     ),
 );
 ```
+
+## Caching types
+This module is largely based on [assetic](https://github.com/kriswallsmith/assetic). That being said, it's possible to use any of the [default caching methods supplied by assetic.](https://github.com/kriswallsmith/assetic/tree/master/src/Assetic/Cache)
+
+AssetManager also suplies another caching method to store files the way you retrieved them. I will be covering all caching types.
 
 ### APC
 [APC](http://php.net/manual/en/book.apc.php) is a well known opcode cache. I will therefor not explain in detail what it does. If you do wish to find out what it does, I recommend taking a look at the [documentation](http://php.net/manual/en/book.apc.php).
