@@ -9,6 +9,25 @@ This module is largely based on [assetic](https://github.com/kriswallsmith/asset
 
 AssetManager also suplies another caching method to store files the way you retrieved them. I will be covering all caching types.
 
+### Caching assets
+Specifying to which assets the caching types apply is done with the `key` for the array entry. There's a `default` key, which is the `default` and there's an option to add specific assets, being the `exception`.
+
+```php
+<?php
+return array(
+    'asset_manager' => array(
+        'caching' => array(
+            'default' => array(
+                'cache'     => 'CachingType',  // Apc, FilePath, FileSystem etc.
+            ),
+            'css/exception.css' => array(
+                'cache'     => 'CachingType',  // Apc, FilePath, FileSystem etc.
+            ),
+        ),
+    ),
+);
+```
+
 ### APC
 [APC](http://php.net/manual/en/book.apc.php) is a well known opcode cache. I will therefor not explain in detail what it does. If you do wish to find out what it does, I recommend taking a look at the [documentation](http://php.net/manual/en/book.apc.php).
 
