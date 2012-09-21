@@ -73,7 +73,7 @@ return array(
             'test-asset.css' => array(
                 'cache'     => 'Filesystem',
                 'options' => array(
-                    'dir' => 'cache'
+                    'dir' => 'public', // path/to/cache
                 ),
             ),
         ),
