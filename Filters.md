@@ -4,6 +4,7 @@ Filters can be very important. When using [lesscss](http://lesscss.org/), large 
 
 ## Filtering assets
 Filtering assets has a lot of benefits. It allows you to minify code, optimize images, use dynamic stylesheet languages, use stuff like [coffeescript](http://coffeescript.org/) and so on. AssetManager applies the filters to _specific_ assets. This can be useful, especially when combining assets in asset collections. 
+
 *__Note: It's currently not possible to apply filters to extensions or mime types. This will be added in the future.__*
 
 ## How to apply filters
