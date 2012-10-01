@@ -8,6 +8,7 @@ Filtering assets has a lot of benefits. It allows you to minify code, optimize i
 ## How to apply filters
 Applying filters is pretty straight forward. You use the same method that's used when applying caching. Enough talking, here's an example:
 ```php
+<?php
 return array(
     'asset_manager' => array(
         'filters' => array(
