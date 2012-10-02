@@ -3,7 +3,7 @@ Filters can be very important. When using [lesscss](http://lesscss.org/), large 
 ---
 
 ## Missing filters.
-I've had complaints about these filters not working out of the box. This is because the assetic filters supply adapters to use the actual filters. So in order to use these filters, you'll have to supply the dependencies yourself. A good example (thanks to @Ocramius) is Zend\Cache. This supplies adapters for Memcache, Apc etc. It assumes that you have those dependencies installed (or in our case included) already. The same happens with assetic filters.
+I've had complaints about these filters not working out of the box. This is because the assetic filters supply adapters to use the actual filters. So in order to use these filters, you'll have to supply the dependencies yourself. A good example (thanks to [Ocramius](https://github.com/Ocramius)) is Zend\Cache. This supplies adapters for Memcache, Apc etc. It assumes that you have those dependencies installed (or in our case included) already. The same happens with assetic filters.
 
 ## Filtering assets
 Filtering assets has a lot of benefits. It allows you to minify code, optimize images, use dynamic stylesheet languages, use stuff like [coffeescript](http://coffeescript.org/) and so on. AssetManager applies the filters to _specific_ assets. This can be useful, especially when combining assets in asset collections.
