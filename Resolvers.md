@@ -13,7 +13,7 @@ There are several resolver types available for you to use. I've listed all of th
 * PrioritizedPathsResolver - prioritized_paths
 * PathStackResolver        - paths
 
-__Mini legend: __ *The numbers behind the resolver types are priorities. The highest priority gets checked first. For the simplicity of reading, I've written the sections from highest to lowest.*
+**Mini legend:** *The numbers behind the resolver types are priorities. The highest priority gets checked first. For the simplicity of reading, I've written the sections from highest to lowest.*
 
 ### MapResolver : 2000
 The map resolver is probably the easiest one to explain. This is simply a key => value array, mapping request paths to files. I'll only give you a small example, as this should suffice:
