@@ -67,5 +67,34 @@ return array(
 );
 ```
 
+### Services
+Alternatively, it's possible to apply filters using services. This can be useful if you feel like adding arguments (for example with the [LessFilter](https://github.com/kriswallsmith/assetic/blob/master/src/Assetic/Filter/LessFilter.php#L45).
+
+Here's an example:
+```php
+<?php
+return array(
+    'asset_manager' => array(
+        'filters' => array(
+            'css/bootstrap.css' => array(
+                array(
+                    'service' => 'my_awesome_filter',
+                ),
+            ),
+        ),
+    ),
+    'service_manager' => array(
+        'factories' => array(
+            'my_awesome_filter' => function($sm) {
+                return new \Assetic\Filter\LessFilter(
+                    '/home/rwoverdijk/bin/node',
+                    array('/home/rwoverdijk/bin/node_modules')
+                );
+            },
+        ),
+    ),
+);
+```
+
 ## That's it
 There's not much to it. This is all there is to it. You can build your own filters implementing the `Assetic\Filter\FilterInterface` interface, but I don't think it'll come to that because of the large amount of filters already supplied by assetic.
