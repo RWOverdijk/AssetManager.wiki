@@ -101,7 +101,7 @@ return array(
 ```
 
 ### FilePath
-The filepath cache is essentially the same as the FileSystem cache. It just has one big difference, being the storage location. FileSystem cache caches the files using hashes, where FilePath cache simply takes the entire path and re-creates it. This can come in handy (and is the one I use most) because it then serves the file _directly_ without going through php.
+The FilePath cache is essentially the same as the Filesystem cache. The main difference is that the Filesystem cache adapter serves the cache files using their hashes (check for cache existence and track modification date) thus every time going through PHP, whereas the FilePath just copies the original files (after applying the filters and combining the collections) to the specified directory just once. This allows you to serve the file statically. So the behavior of Filesystem is most suitable for development purposes while FilePath would be a better fit for production.
 
 Example:
 ```php
