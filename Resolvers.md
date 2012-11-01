@@ -91,10 +91,14 @@ return array(
         ),
         'filters' => array(
             'css/everything-less.css' => array(
-                'filter' => 'Lessphp',
+                array(
+                    'filter' => 'Lessphp'
+                ),
             ),
             'css/everything.css' => array(
-                'filter' => 'UglifyCss',
+                array(
+                    'filter' => 'UglifyCss',
+                ),
             ),
         ),
     ),
