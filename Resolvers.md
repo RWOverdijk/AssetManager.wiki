@@ -92,7 +92,7 @@ return array(
         'filters' => array(
             'css/everything-less.css' => array(
                 array(
-                    'filter' => 'Lessphp'
+                    'filter' => 'Lessphp',
                 ),
             ),
             'css/everything.css' => array(
