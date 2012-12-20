@@ -27,8 +27,9 @@ return array(
 This module is largely based on [assetic](https://github.com/kriswallsmith/assetic). That being said, it's possible to use any of the [default caching methods supplied by assetic.](https://github.com/kriswallsmith/assetic/tree/master/src/Assetic/Cache)
 
 AssetManager also suplies another caching method to store files the way you retrieved them. I will be covering all caching types.
-<a name="apc" />
+
 ### APC
+<a name="apc" />
 [APC](http://php.net/manual/en/book.apc.php) is a well known opcode cache. I will therefor not explain in detail what it does. If you do wish to find out what it does, I recommend taking a look at the [documentation](http://php.net/manual/en/book.apc.php).
 
 To enable the APC cache, simply add the following to your config:
