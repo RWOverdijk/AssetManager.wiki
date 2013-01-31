@@ -67,8 +67,8 @@ return array(
 );
 ```
 
-### Services
 <a name="services"></a>
+### Services
 Alternatively, it's possible to apply filters using services. This can be useful if you feel like adding arguments (for example with the [LessFilter](https://github.com/kriswallsmith/assetic/blob/master/src/Assetic/Filter/LessFilter.php#L45)).
 
 Here's an example:
