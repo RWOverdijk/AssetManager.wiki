@@ -29,3 +29,10 @@ _A: Out of the box, yes. You'll have to apply caching to make sure that the reso
 __Q: Am I not going to have a bunch of conflicts with the assets of other modules?__
 
 _A: You shouldn't, no. As long as you "namespace" your paths you're good. Example, if your module's name is [sxbootstrap](https://github.com/RWOverdijk/SxBootstrap), you could prefix all of your paths with `sxbootstrap`. Example: `assets/sxbootstrap/bootstrap.min.js`._
+
+---
+<a name="double-filters" />
+__Q: Why are filters applied twice?__
+
+_A: Probably because you're applying them to a mime-type, and you're using collections. The filters will be applied to the assets, as well as to the collection itself.._
+
