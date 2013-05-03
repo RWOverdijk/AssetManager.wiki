@@ -22,7 +22,7 @@ _A: You can modify a filter in whatever way you like by just specifying a "servi
 <a name="performance-and-404" />
 __Q: Isn't using the AssetManager bad for performance?__
 
-_A: Out of the box, yes. You'll have to apply caching to make sure that the resolved assets will be served a lot faster on the second request. Using the [FilePath](https://github.com/RWOverdijk/AssetManager/wiki/Caching#wiki-filepath) cache is recommended. Also, please note that the AssetManager is **not** ran on every request. It's **only triggered on a 404** and will not try to resolve to an asset on every request. This approach has been chosen to make sure that this module is also safe to use in production environments._
+_A: Out of the box, yes. You'll have to apply caching to make sure that the resolved assets will be served a lot faster on the second request. Using the [FilePath](https://github.com/RWOverdijk/AssetManager/wiki/Caching#wiki-filepath) cache is recommended. Also, please note that the AssetManager is **not** run on every request. It's **only triggered on a 404** and will not try to resolve to an asset on every request. This approach has been chosen to make sure that this module is also safe to use in production environments._
 
 ---
 <a name="naming-conflicts" />
