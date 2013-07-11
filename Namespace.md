@@ -1,5 +1,3 @@
-### How to namespace your assets
-
 Lets say you have a series of modules with similar asset names and need to avoid collision between asset names. There are two things you need to do.
 
 First, add you paths using __NAMESPACE__ in your __module/Application/config/module.config.php__ file.
