@@ -1,4 +1,4 @@
-## How to namespace your assets
+### How to namespace your assets
 
 Lets say you have a series of modules with similar asset names and need to avoid collision between asset names. There are two things you need to do.
 
