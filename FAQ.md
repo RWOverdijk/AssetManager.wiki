@@ -14,7 +14,7 @@ _**Note:** If no alias was supplied (like with paths / prioritized paths) then t
 
 ---
 
-__Q: How do I add paramters to filters?__
+__Q: How do I add parameters to filters?__
 
 _A: You can modify a filter in whatever way you like by just specifying a "service" in stead of a "filter". This way you get to return a filter, which has been instantiated by you. Take a look at the [filters entry in the wiki](https://github.com/RWOverdijk/AssetManager/wiki/Filters) at the bottom of the page (services)._
 
