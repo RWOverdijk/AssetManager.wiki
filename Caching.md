@@ -164,7 +164,8 @@ return array(
     // Define the service to the ZF2 service manager
     'service_manager' => array(
         'factories' => array (
-            'MyApp\\Cache\\AssetManagerZendCache' => 'MyApp\\Factory\\AssetManagerZendCacheFactory',
+            'MyApp\\Cache\\AssetManagerZendCache' 
+                => 'MyApp\\Factory\\AssetManagerZendCacheFactory',
          ),
     ),
 
@@ -172,7 +173,8 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'default' => array(
-                'cache'     => 'MyApp\\Cache\\AssetManagerZendCache', // Your wrapped service goes here
+                // Your wrapped service goes here
+                'cache'     => 'MyApp\\Cache\\AssetManagerZendCache', 
             ),
         ),
     ),
@@ -190,7 +192,8 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'default' => array(
-                'cache'     => 'MyService', // Your service or invokable goes here
+                // Your service or invokable goes here
+                'cache'     => 'MyService', 
             ),
         ),
     ),
