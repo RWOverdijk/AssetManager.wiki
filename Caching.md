@@ -38,7 +38,7 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'default' => array(
-                'cache'     => 'Apc',
+                'cache'     => 'Assetic\\Cache\\ApcCache',
             ),
         ),
     ),
@@ -53,7 +53,7 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'test-asset.css' => array(
-                'cache'     => 'Apc',
+                'cache'     => 'Assetic\\Cache\\ApcCache',
             ),
         ),
     ),
@@ -68,10 +68,10 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'default' => array(
-                'cache'     => 'Apc',
+                'cache'     => 'Assetic\\Cache\\ApcCache',
             ),
             'test-asset.css' => array(
-                'cache'     => 'Filesystem',
+                'cache'     => 'Assetic\\Cache\\FilesystemCache',
                 'options' => array(
                     'dir' => 'public', // path/to/cache
                 ),
@@ -90,7 +90,7 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'test-asset.css' => array(
-                'cache'     => 'Filesystem',
+                'cache'     => 'Assetic\\Cache\\FilesystemCache',
                 'options' => array(
                     'dir' => 'public', // path/to/cache
                 ),
@@ -110,7 +110,7 @@ return array(
     'asset_manager' => array(
         'caching' => array(
             'test-asset.css' => array(
-                'cache'     => 'FilePath',
+                'cache'     => 'AssetManager\\Cache\\FilePathCache',
                 'options' => array(
                     'dir' => 'public', // path/to/cache
                 ),
@@ -122,3 +122,77 @@ return array(
 <a name="notes" />
 ## Notes
 * It is possible to set the `cache` type in three ways. First is `FilePath`, second is `FilePathCache` and the third is any instance of Assetic\Asset\Cache, which allows you to create your custom cachers.
+
+<a name="zendcacheadapter" />
+### ZendCacheAdapter
+The Zend Cache Adapter wraps up a configured Zend Cache instance for use with Asset Manager.  This allows you to use any cache provider currently supplied by Zend Cache.  To use the Zend Cache Adapter you will need to wrap your currently configured Zend Cache through the provided wrapper and define this as a ZF2 service.
+
+To get started first you will need to have a Zend Cache Service defined.  This is well documented so we won't be describing that here.  You can find out more about creating a [Zend Cache Service](http://framework.zend.com/manual/2.3/en/modules/zend.cache.storage.adapter.html) by reading the [Zend Frameworks documentation.](http://framework.zend.com/manual/2.3/en/modules/zend.cache.storage.adapter.html) 
+
+Due to the differences between Assetic Caching and Zend's Caching you will need to wrap your Zend Cache service with our provided adapter.  If we follow the documentation from [Zend Framework](http://framework.zend.com/manual/2.0/en/modules/zend.service-manager.quick-start.html) then our first step will be to create a new Service Factory that does just that.
+
+[MyApp]/src/Factory/AssetManagerZendCacheFactory
+
+```php
+<?php
+namespace MyApp\Factory;
+
+use AssetManager\Cache\ZendCacheAdapter;
+use Zend\ServiceManager\FactoryInterface;
+use Zend\ServiceManager\ServiceLocatorInterface;
+
+class AssetManagerZendCacheFactory implements FactoryInterface
+{
+    /**
+     * Creates Service
+     */
+    public function createService(ServiceLocatorInterface $serviceLocator)
+    {
+        /** @var \Zend\Cache\Storage\StorageInterface $rcmCache */
+        $zendCache = $serviceLocator->get('My\Zend\Cache\Service');
+
+        return new ZendCacheAdapter($zendCache);
+    }
+}
+```
+
+Next you will need to add the appropriate configuration to your application or module.  First we will be defining the service to the service manager, then you can configure the asset manager cache in the exact same way described above using your service key as the 'cache' strategy.
+
+[MyApp]/config/module.config.php
+```php
+return array(
+    // Define the service to the ZF2 service manager
+    'service_manager' => array(
+        'factories' => array (
+            'MyApp\\Cache\\AssetManagerZendCache' => 'MyApp\\Factory\\AssetManagerZendCacheFactory',
+         ),
+    ),
+
+    // Tell the Asset Manager to use this service for your cache.
+    'asset_manager' => array(
+        'caching' => array(
+            'default' => array(
+                'cache'     => 'MyApp\\Cache\\AssetManagerZendCache', // Your wrapped service goes here
+            ),
+        ),
+    ),
+);
+```
+
+<a name="custom" />
+### Custom
+You can also build and use your own custom strategy by simply implementing the Assetic\Cache\CacheInterface in your cache provider and passing in the service or invokable in the Asset Managers configuration.
+
+[MyApp]/config/module.config.php
+```php
+return array(
+    // Tell the Asset Manager to use your service or invokable as the cache provider.
+    'asset_manager' => array(
+        'caching' => array(
+            'default' => array(
+                'cache'     => 'MyService', // Your service or invokable goes here
+            ),
+        ),
+    ),
+);
+```
