@@ -148,7 +148,7 @@ class AssetManagerZendCacheFactory implements FactoryInterface
      */
     public function createService(ServiceLocatorInterface $serviceLocator)
     {
-        /** @var \Zend\Cache\Storage\StorageInterface $rcmCache */
+        /** @var \Zend\Cache\Storage\StorageInterface $zendCache */
         $zendCache = $serviceLocator->get('My\Zend\Cache\Service');
 
         return new ZendCacheAdapter($zendCache);
