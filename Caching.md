@@ -181,7 +181,7 @@ return array(
 
 <a name="custom" />
 ### Custom
-You can also build and use your own custom strategy by simply implementing the Assetic\Cache\CacheInterface in your cache provider and passing in the service or invokable in the Asset Managers configuration.
+You can also build and use your own custom strategy.  Start by simply implementing the Assetic\Cache\CacheInterface in your cache provider then define that service (or invokable) in the Asset Managers configuration.
 
 [MyApp]/config/module.config.php
 ```php
