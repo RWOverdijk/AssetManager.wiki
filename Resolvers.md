@@ -151,7 +151,7 @@ return array(
         ),
     ),
 );
-
+```
 
 
 ### PathStackResolver : 500
