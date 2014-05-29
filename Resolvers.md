@@ -12,10 +12,11 @@ There are several resolver types available for you to use. I've listed all of th
 * CollectionResolver       - collections
 * PrioritizedPathsResolver - prioritized_paths
 * PathStackResolver        - paths
+* AliasPathStackResolver   - namespaced paths
 
 **Mini legend:** *The numbers behind the resolver types are priorities. The highest priority gets checked first. For the simplicity of reading, I've written the sections from highest to lowest.*
 
-### MapResolver : 2000
+### MapResolver : 3000
 The map resolver is probably the easiest one to explain. This is simply a key => value array, mapping request paths to files. I'll only give you a small example, as this should suffice:
 ```php
 <?php
@@ -30,8 +31,9 @@ return array(
 );
 ?>
 ```
+### ConcatResolver : 2500
 
-### CollectionResolver : 1500
+### CollectionResolver : 2000
 The collection resolver is what brings your assets closer together. Literally, it combines them all into one big file. This has several advantages:
 * Less http requests
 * One alias to apply filters to
@@ -107,7 +109,7 @@ return array(
 
 Now the css as a whole will be uglified, while the less files alone will be filtered using the [Lessphp](http://leafo.net/lessphp/) filter. Like this, you also work more optimal as the [Lessphp](http://leafo.net/lessphp/) filter won't be parsing your entire collection.
 
-### PrioritizedPathsResolver : 1000
+### PrioritizedPathsResolver : 1500
 The prioritizedPathsResolver does exactly what you'd expect it to do. Also, it shares most of its behavior with the PathStackResolver. Given some paths, and priorities, this resolver will try to resolve the asset by going through the supplied paths. It will check the paths based on the priority, where the highest priority will be checked first, and the lowest priority last.
 
 ```php
@@ -134,8 +136,26 @@ return array(
 );
 ```
 
+### AliasPathStackResolver : 1000
+The AliasPathStackResolver works in the same way as the PrioritizedPathsResolver and the PathStackResolver.  The difference with this resolver is it allows you to alias or namespace your modules paths. This can be helpful if you have a lot of modules that have files of the same name.
+
+```php
+<?php
+return array(
+    'asset_manager' => array(
+        'resolver_configs' => array(
+            'aliases' => array(
+                'my/alias1/' => __DIR__ . '/../public/',
+                'my/alias2/' => __DIR__ . '/../public2/',
+            ),
+        ),
+    ),
+);
+
+
+
 ### PathStackResolver : 500
-Like I said with the previous resolver, the PathStackResolver behaves similar to the PrioritizedPathsResolver. The only difference, is the order in which the directories are checked. The PathStackResolver doesn't care about this, and will simply go through the directories, one by one in the order they've been added.
+The PathStackResolver behaves similar to the PrioritizedPathsResolver. The only difference, is the order in which the directories are checked. The PathStackResolver doesn't care about this, and will simply go through the directories, one by one in the order they've been added.
 
 ```php
 <?php
