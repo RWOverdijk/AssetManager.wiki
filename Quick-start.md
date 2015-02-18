@@ -43,6 +43,12 @@ return array(
     // ... other configs ... 
 ```
 
+For this quickstart we run a local php server
+```bash
+~$php -S 0.0.0.0:8080 -t public
+```
+
+
 ## Assets
 To verify that everything works, we will add a simple asset that will just paint everything in our page as green (just to make things really really obvious). It will be our `module/Application/public/test-asset.css` (The `public` dir does not yet exist in the skeleton application, you will need to create it):
 
@@ -70,7 +76,7 @@ This basically means that any request that couldn't be routed to a controller wi
 __Warning__! By configuring your application this way, you're basically telling PHP to serve any content from within your module's public/ dir. This also means PHP sources (as text) if there are any in there. Keep it in mind!
 
 ## Checking if it works
-Once you've done all this, open your browser and go to `http://localhost/path/to/ZendSkeletonApplication/public/test-asset.css`. You should see the contents we wrote in the CSS file before.
+Once you've done all this, open your browser and go to `http://localhost:8080/test-asset.css`. You should see the contents we wrote in the CSS file before.
 
 That's it! You can now add your CSS file in your `module/Application/view/layout/layout.phtml` as following if you want:
 ```php
