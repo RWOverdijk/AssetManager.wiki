@@ -43,7 +43,7 @@ return array(
     // ... other configs ... 
 ```
 
-For this quickstart we run a local php server
+Run the ZendSkeletonApplication 
 ```bash
 ~$php -S 0.0.0.0:8080 -t public
 ```
