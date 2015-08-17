@@ -31,4 +31,4 @@ Second, create your directory structure in your module's public folder like so:
 ```
 
 Since AssetManager maps your modules public directory to the web root your assets path will look like this:
-[http://localhost/assets/Application/css/example.css](http://localhost/assets/Application/css/example.css)
+[http://localhost/Application/css/example.css](http://localhost/Application/css/example.css)
