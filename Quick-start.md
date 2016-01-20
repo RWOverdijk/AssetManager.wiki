@@ -1,4 +1,4 @@
-This quick start aims at giving you an idea of what the asset manager is capable of. We will not be applying filters or caching. If you want to know how to apply either of these took a look at those pages in the wiki.
+This quick start aims at giving you an idea of what the asset manager is capable of. We will not be applying filters or caching. If you want to know how to apply either of these take a look at those pages in the wiki.
 
 ***
 
